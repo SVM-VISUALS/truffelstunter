@@ -128,7 +128,7 @@
     <button class="pic${p.img ? ' has-photo' : ''}" style="background:${p.img ? '#fffaf2' : esc(p.color)}" data-open="${esc(p.id)}" aria-label="Bekijk ${esc(p.name)}">
       ${picHtml(p)}</button>
     <div class="body">
-      <h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
+      <h3><a href="${esc(p.page)}">${esc(p.name)}</a></h3>
       <div class="meta">${esc(p.weight)}</div>
       ${levelHtml(p)}
       <p>${esc(p.short)}</p>
@@ -296,6 +296,7 @@
         <p>${esc(p.text)}</p>
         <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
         <div class="row" style="margin-top:8px">${priceHtml(p)}${optHtml(p, 'modal')}<button class="btn add" data-add="${esc(p.id)}">In winkelwagen</button></div>
+        <a href="${esc(p.page)}" style="font-weight:800">Alles over ${esc(p.name)}</a>
         <a href="${esc(productLink(p))}" target="_blank" rel="noopener sponsored" style="font-weight:800">Bekijk dit product bij ${esc(P.name)}</a>
         ${p.level >= 4 ? '<p class="small" style="margin:0">Sterke truffel: alleen voor ervaren gebruikers, nooit alleen en nooit in combinatie met alcohol of medicijnen.</p>' : ''}
       </div></div>`;
@@ -327,6 +328,7 @@
   addEventListener('storage', e => { if (e.key === 'ts_cart') { cart = clean(store.get('ts_cart', [])); draw(); } });
 
   draw();
+  $$('[data-pic]').forEach(el => { const p = byId[el.dataset.pic]; if (p) el.innerHTML = picHtml(p); });
   $$('[data-grid]').forEach(el => {
     const ids = el.dataset.grid.split(',').filter(Boolean);
     renderGrid(el, ids.length ? ids.map(i => byId[i]).filter(Boolean) : PRODUCTS);

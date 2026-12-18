@@ -38,3 +38,8 @@ De site is volledig statisch (HTML, CSS en JavaScript) en werkt bij elke hosting
 - Microdosing 6-pack en Truffle Experience 3-pack tonen een illustratie in plaats van een foto: de foto van de 6-pack toont effectclaims op het doosje en de foto's van de 3-pack tonen kweekbakjes in plaats van vacuümzakjes. Zodra Mellogrow passende foto's heeft, kunnen die erin.
 - `voorwaarden.html`: KvK-nummer en vestigingsadres.
 - Maak het e-mailadres `info@truffelstunter.nl` aan.
+
+## SEO
+
+- Elk product heeft een eigen pagina (bijv. `magic-truffels-mexicana.html`), gemaakt uit `js/products.js`.
+- Na elke wijziging in `js/products.js`: draai `node tools/build-seo.js`. Dat vernieuwt de productpagina's, de productlinks in `winkel.html`, de Open Graph-tags en `sitemap.xml`.

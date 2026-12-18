@@ -173,6 +173,9 @@
     }
   ];
 
+  // eigen, vindbare productpagina per product (gemaakt door tools/build-seo.js)
+  window.TS_PRODUCTS.forEach(p => { p.page = (p.cat === 'truffels' && !p.id.includes('-') ? 'magic-truffels-' + p.id : p.id) + '.html'; });
+
   window.TS_CATS = {
     truffels: 'Magic truffels',
     micro: 'Microdosing',

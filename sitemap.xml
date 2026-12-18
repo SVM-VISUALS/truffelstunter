@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://truffelstunter.nl/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
   <url><loc>https://truffelstunter.nl/winkel.html</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
   <url><loc>https://truffelstunter.nl/truffelgids.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
@@ -7,4 +7,27 @@
   <url><loc>https://truffelstunter.nl/faq.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://truffelstunter.nl/over.html</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://truffelstunter.nl/voorwaarden.html</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-mexicana.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/mexicana.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-pajaritos.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/pajaritos.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-tampanensis.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/tampanensis.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-galindoi.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/galindoi.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-atlantis.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/atlantis.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-utopia.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/utopia.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/magic-truffels-hollandia.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/hollandia.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffle-experience-3-pack.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://truffelstunter.nl/bulkzak-tampanensis.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/bulkzak-tampanensis.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/bulkzak-galindoi.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/bulkzak-galindoi.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/microdosing-6-pack.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://truffelstunter.nl/microdosing-lucidity.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/microdosing-lucidity.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/microdosing-mind-fruit.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/microdosing-mind-fruit.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/microdosing-fungi-flow.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/microdosing-fungi-flow.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/microdosing-paradigm.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/microdosing-paradigm.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/microdosing-limitless-xp.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/microdosing-limitless-xp.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-mexicana.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-mexicana.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-tampanensis.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-tampanensis.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-atlantis.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-atlantis.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-eldorado.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-eldorado.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-pandora.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-pandora.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-fantasia.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-fantasia.webp</image:loc></image:image></url>
+  <url><loc>https://truffelstunter.nl/truffel-growkit-3-pack.html</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://truffelstunter.nl/img/producten/truffel-growkit-3-pack.webp</image:loc></image:image></url>
 </urlset>
