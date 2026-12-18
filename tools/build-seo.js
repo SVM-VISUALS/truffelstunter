@@ -89,7 +89,7 @@ const specRows = p => {
   rows.push(['Prijs', p.options?.length
     ? p.options.map(o => `${esc(o.label)}: ${eur(o.price)}`).join('<br>')
     : `${p.was ? `<s>${eur(p.was)}</s> ` : ''}${eur(p.price)}`]);
-  rows.push(['Verkoop en verzending', 'Mellogrow · verzending € 4,95, gratis vanaf € 40']);
+  rows.push(['Verkoop en verzending', 'Mellogrow · verzending € 5,95, gratis vanaf € 40']);
   return `<table class="spec">${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</table>`;
 };
 

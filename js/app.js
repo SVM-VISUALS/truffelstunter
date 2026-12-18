@@ -150,7 +150,7 @@
   const head = $('[data-header]');
   if (head) head.outerHTML = `
     <a class="sr" href="#main">Naar de inhoud</a>
-    <div class="topstrip"><span>Officiële partner van <a data-partner="/" data-campaign="topstrip">Mellogrow</a></span><span>Afrekenen en verzenden via Mellogrow</span><span>Alleen voor 18+ in Nederland</span></div>
+    <div class="topstrip"><span class="pill">Officiële partner van <a data-partner="/" data-campaign="topstrip">Mellogrow</a></span><span class="pill">Alleen voor 18+ in Nederland</span></div>
     <header class="site"><div class="in">
       <a class="brand" href="index.html" aria-label="Truffelstunter home"><img src="img/logo.webp" alt="Truffelstunter" width="240" height="100"></a>
       <button class="menubtn" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -245,7 +245,7 @@
     const known = cart.every(l => unitPrice(byId[l.id], l.v) != null);
     const pick = cart.some(l => byId[l.id].pickAtPartner);
     ft.innerHTML = `<div class="tot"><span>${known ? 'Subtotaal' : 'In je winkelwagen'} (${count()} ${count() === 1 ? 'artikel' : 'artikelen'})</span><strong>${known ? eur(total()) : ''}</strong></div>
-      <p class="handoff-note" style="margin:0">Exclusief verzending: €4,95, gratis vanaf €40 bij ${esc(P.name)}.${pick ? ' Bij de growkit 3-pack kies je de soorten bij ' + esc(P.name) + '.' : ''}</p>
+      <p class="handoff-note" style="margin:0">Exclusief verzending: €5,95, gratis vanaf €40 bij ${esc(P.name)}.${pick ? ' Bij de growkit 3-pack kies je de soorten bij ' + esc(P.name) + '.' : ''}</p>
       <button class="btn" id="checkout">${icon.out} Afrekenen bij ${esc(P.name)}</button>
       <p class="handoff-note">Je rekent veilig af bij onze partner ${esc(P.name)}. Daar zie je ook de verzendkosten en betaalmethodes. Prijzen op Truffelstunter zijn indicatief; de prijs bij ${esc(P.name)} is leidend.</p>`;
   };
@@ -259,30 +259,65 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('on')) closeDrawer(); });
 
   /* ---------- overdracht naar Mellogrow ---------- */
+  const pidOf = l => optOf(byId[l.id], l.v)?.partnerId || byId[l.id].partnerId;
   const directUrl = () => {
-    const pid = l => optOf(byId[l.id], l.v)?.partnerId || byId[l.id].partnerId;
-    if (!cart.every(l => pid(l) && !byId[l.id].pickAtPartner)) return null;
-    const pairs = cart.map(l => `${encodeURIComponent(pid(l))}:${l.q}`).join(',');
+    if (!cart.every(l => pidOf(l) && !byId[l.id].pickAtPartner)) return null;
+    const pairs = cart.map(l => `${encodeURIComponent(pidOf(l))}:${l.q}`).join(',');
     if (P.mode === 'shopify') return withParams(`/cart/${pairs}`, 'winkelwagen');
     if (P.mode === 'woocommerce') { const u = new URL(withParams('/', 'winkelwagen')); u.searchParams.set('ts_cart', pairs); return u.toString(); }
     return null;
   };
+  // WooCommerce-standaard: ?add-to-cart=<product- of variatie-ID>&quantity=<aantal> zet een product in de winkelwagen
+  const addUrl = l => { const u = new URL(withParams(P.cartPath, 'winkelwagen')); u.searchParams.set('add-to-cart', pidOf(l)); u.searchParams.set('quantity', l.q); return u.toString(); };
+  const STEP = 4500; // Mellogrow heeft ±2 s per toevoeging nodig; ruime marge zodat de sessie-cookie er staat
+  const busy = msg => {
+    let el = $('#handoff-busy');
+    if (!el) { document.body.insertAdjacentHTML('beforeend', '<div class="busy" id="handoff-busy" role="status" aria-live="polite"><div><span class="spin"></span><b></b><small>Je wordt zo doorgestuurd naar Mellogrow.</small></div></div>'); el = $('#handoff-busy'); }
+    $('b', el).textContent = msg; el.classList.add('on');
+  };
   const checkout = () => {
     closeDrawer();
     const url = directUrl();
+    if (url) { location.assign(url); return; }
+    const adds = cart.filter(l => pidOf(l) && !byId[l.id].pickAtPartner).map(addUrl);
+    const pick = cart.find(l => !pidOf(l) || byId[l.id].pickAtPartner);
+    const final = pick ? productLink(byId[pick.id]) : null;
+    if (!adds.length) { location.assign(final || partnerLink(P.cartPath, 'winkelwagen')); return; }
+    if (adds.length === 1) {
+      if (!final) { location.assign(adds[0]); return; }
+      const w = window.open(adds[0], 'ts_mellogrow');
+      if (!w) return manualHandoff();
+      busy('Je producten gaan mee naar Mellogrow…');
+      setTimeout(() => { try { w.close(); } catch { /* al dicht */ } location.assign(final); }, STEP);
+      return;
+    }
+    // meerdere producten: hulptabblad zet ze één voor één klaar, daarna gaat dit tabblad naar Mellogrow
+    const w = window.open(adds[0], 'ts_mellogrow');
+    if (!w) return manualHandoff();
+    const rest = adds.slice(1), last = final ? null : rest.pop();
+    let i = 1;
+    busy(`Product 1 van ${adds.length} gaat mee naar Mellogrow…`);
+    const next = () => {
+      if (rest.length) { i++; busy(`Product ${i} van ${adds.length} gaat mee naar Mellogrow…`); try { w.location.href = rest.shift(); } catch { /* tabblad dicht */ } setTimeout(next, STEP); return; }
+      try { w.close(); } catch { /* al dicht */ }
+      busy('Klaar! Je gaat nu naar je winkelwagen bij Mellogrow.');
+      location.assign(last || final);
+    };
+    setTimeout(next, STEP);
+  };
+  // reserve als de browser het hulptabblad blokkeert: per product een knop
+  const manualHandoff = () => {
     const d = $('#hdialog');
-    const list = cart.map(l => { const p = byId[l.id], up = unitPrice(p, l.v); return `<li><span>${l.q} × ${esc(p.name)} <span class="small">(${esc(lineLabel(p, l.v))})</span></span>${url ? `<span>${up != null ? eur(up * l.q) : ''}</span>` : `<a class="btn small white" href="${esc(productLink(p))}" target="_blank" rel="noopener sponsored">Bekijk bij ${esc(P.name)}</a>`}</li>` }).join('');
+    const list = cart.map(l => { const p = byId[l.id], ok = pidOf(l) && !p.pickAtPartner;
+      return `<li><span>${l.q} × ${esc(p.name)} <span class="small">(${esc(lineLabel(p, l.v))})</span></span><a class="btn small white" href="${esc(ok ? addUrl(l) : productLink(p))}" target="ts_mellogrow" rel="sponsored">${ok ? 'In winkelwagen bij ' : 'Kies bij '}${esc(P.name)}</a></li>` }).join('');
     d.innerHTML = `<div class="handoff"><div class="inner"><button class="x" data-close-dialog aria-label="Sluiten">×</button>
       <h2>Afrekenen bij ${esc(P.name)}</h2>
-      ${url ? `<p>Je winkelwagen gaat in één keer mee naar ${esc(P.name)}. Daar kies je je betaalmethode en bezorgadres.</p>`
-        : `<p>Je bestelling rond je af in de webshop van ${esc(P.name)}. Open de producten hieronder, leg ze daar in je winkelwagen en reken af.</p>`}
+      <p>Je browser blokkeerde het automatisch doorsturen. Klik hieronder per product op de knop: het product komt dan in je winkelwagen bij ${esc(P.name)}.</p>
       <ul>${list}</ul>
-      <div class="row"><a class="btn" id="go" href="${esc(url || partnerLink(P.cartPath, 'winkelwagen'))}" target="${url ? '_self' : '_blank'}" rel="noopener sponsored">${icon.out} ${url ? 'Nu afrekenen' : `Naar winkelwagen ${esc(P.name)}`}</a>
+      <div class="row"><a class="btn" href="${esc(partnerLink(P.cartPath, 'winkelwagen'))}" target="ts_mellogrow" rel="sponsored">${icon.out} Naar winkelwagen ${esc(P.name)}</a>
       <button class="btn ghost" data-close-dialog>Verder winkelen</button></div>
-      <p class="handoff-note" style="margin-top:14px">Truffelstunter verwerkt geen betalingen en slaat geen persoonsgegevens op. Je bestelling, betaling en levering lopen volledig via ${esc(P.name)}.</p>
     </div></div>`;
     d.showModal();
-    if (url) setTimeout(() => { if (d.open) location.assign(url); }, 1800);
   };
 
   /* ---------- productvenster ---------- */
