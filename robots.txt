@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /partner-koppeling/
+
+Sitemap: https://truffelstunter.nl/sitemap.xml

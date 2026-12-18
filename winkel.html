@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winkel · Truffelstunter</title>
+<meta name="claude:search" content="Winkelpagina van Truffelstunter met alle magic truffels, microdosing-sets en truffel-growkits van partner Mellogrow, met prijzen per gewicht. Bezoekers filteren op soort en sterkte, zoeken, sorteren en leggen producten in een winkelwagen die afrekent bij partner Mellogrow. Kleurrijke productkaarten met getekende truffels.">
+<meta name="description" content="Alle magic truffels op een rij: van mild tot zeer sterk, plus microdosing en truffel-growkits. Het aanbod van partner Mellogrow, afrekenen bij Mellogrow.">
+<link rel="canonical" href="https://truffelstunter.nl/winkel.html">
+<meta property="og:title" content="Winkel · Truffelstunter">
+<meta property="og:image" content="https://truffelstunter.nl/img/og.png">
+<meta name="theme-color" content="#ff3d8b">
+<link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="winkel">
+<div data-header></div>
+
+<main id="main">
+  <section class="band b-pink pagehead">
+    <div class="in">
+      <div>
+        <h1>De truffelwinkel</h1>
+        <p class="lead">Het complete truffel-aanbod van Mellogrow op een rij. Stel je winkelwagen samen en reken af bij Mellogrow.</p>
+      </div>
+      <img class="art" src="img/logo-icoon.webp" alt="" width="380" height="380">
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Categorie">
+        <button class="chip" data-cat="" aria-pressed="true">Alles</button>
+        <button class="chip" data-cat="truffels" aria-pressed="false">Magic truffels</button>
+        <button class="chip" data-cat="micro" aria-pressed="false">Microdosing</button>
+        <button class="chip" data-cat="kit" aria-pressed="false">Truffel growkits</button>
+      </div>
+      <div class="toolbar">
+        <label for="q"><span class="sr">Zoeken</span><input type="search" id="q" placeholder="Zoek een truffel…" autocomplete="off"></label>
+        <div class="row">
+          <label for="lvl">Sterkte
+            <select id="lvl">
+              <option value="">Alle</option>
+              <option value="2">Mild</option>
+              <option value="3">Mild tot gemiddeld</option>
+              <option value="4">Stevig</option>
+              <option value="5">Zeer sterk</option>
+            </select></label>
+          <label for="sort">Sorteer
+            <select id="sort">
+              <option value="level">Sterkte (mild eerst)</option>
+              <option value="price">Prijs (laag eerst)</option>
+              <option value="price-d">Prijs (hoog eerst)</option>
+              <option value="name">Naam (A–Z)</option>
+            </select></label>
+        </div>
+      </div>
+      <p class="small" id="count" aria-live="polite"></p>
+      <div class="grid" id="shop"></div>
+      <p class="small" style="margin-top:28px">Productfoto's en sterkte (schaal 1 t/m 5): Mellogrow. Kies je gewicht hier of bij Mellogrow; de prijs en voorraad bij Mellogrow zijn leidend. Verzending €4,95, gratis vanaf €40 (volgens Mellogrow).</p>
+    </div>
+  </section>
+
+  <section class="band b-violet">
+    <div class="wrap partner">
+      <div>
+        <h2>Zoek je iets anders?</h2>
+        <p class="lead">Mellogrow heeft nog meer in het assortiment. Bekijk hun complete webshop.</p>
+      </div>
+      <div class="row"><a class="btn lemon" data-partner="/" data-campaign="winkel">Bekijk alles bij Mellogrow</a><a class="btn ghost" href="truffelgids.html">Eerst de truffelgids lezen</a></div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="js/partner.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+{
+  const all = window.TS_PRODUCTS;
+  const grid = document.getElementById('shop');
+  const q = document.getElementById('q'), lvl = document.getElementById('lvl'), sort = document.getElementById('sort');
+  const chips = [...document.querySelectorAll('.chip')];
+  let cat = '';
+  const hashCats = { truffels: 'truffels', microdosing: 'micro', growkits: 'kit' };
+  const draw = () => {
+    const term = q.value.trim().toLowerCase();
+    let list = all.filter(p => (!cat || p.cat === cat) && (!lvl.value || p.level === +lvl.value) &&
+      (!term || (p.name + ' ' + p.short + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(term)));
+    const s = sort.value;
+    list.sort((a, b) => s === 'price' ? a.price - b.price : s === 'price-d' ? b.price - a.price : s === 'name' ? a.name.localeCompare(b.name, 'nl') : (a.level || 9) - (b.level || 9));
+    window.TS_RENDER(grid, list);
+    document.getElementById('count').textContent = list.length ? `${list.length} ${list.length === 1 ? 'product' : 'producten'}` : 'Geen producten gevonden. Probeer een andere zoekterm of filter.';
+  };
+  const setCat = c => { cat = c; chips.forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === c)); draw(); };
+  chips.forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat)));
+  [q, lvl, sort].forEach(el => el.addEventListener('input', draw));
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (hashCats[h]) setCat(hashCats[h]);
+    else if (window.TS.byId[h]) { draw(); window.TS.openProduct(h); }
+    else draw();
+  };
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
