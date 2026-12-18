@@ -422,3 +422,4 @@ dialog::backdrop { background: rgba(20, 8, 30, .6) }
 .pagehead.art-left .art { order: -1; justify-self: start }
 .pagehead.art-left .art.mascot { transform: rotate(6deg) }
 @media (max-width: 760px) { .pagehead.art-left .in { grid-template-columns: 1fr } .pagehead.art-left .art { order: 0 } }
+@media (max-width: 760px) { .pagehead .art.mascot, .pagehead.art-left .art.mascot { justify-self: center; max-width: 120px; margin-top: 4px } }
