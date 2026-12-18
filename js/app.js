@@ -150,7 +150,7 @@
   const head = $('[data-header]');
   if (head) head.outerHTML = `
     <a class="sr" href="#main">Naar de inhoud</a>
-    <div class="topstrip"><span class="pill">Officiële partner van <a data-partner="/" data-campaign="topstrip">Mellogrow</a></span><span class="pill">Alleen voor 18+ in Nederland</span></div>
+    <div class="topstrip"><span class="pill">Officiële partner van <a data-partner="/" data-campaign="topstrip">Mellogrow</a></span><span class="pill">Alleen voor 18+<span class="long"> in Nederland</span></span></div>
     <header class="site"><div class="in">
       <a class="brand" href="index.html" aria-label="Truffelstunter home"><img src="img/logo.webp" alt="Truffelstunter" width="240" height="100"></a>
       <button class="menubtn" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
