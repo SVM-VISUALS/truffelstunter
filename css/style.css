@@ -415,6 +415,6 @@ dialog::backdrop { background: rgba(20, 8, 30, .6) }
 @keyframes spin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { .busy .spin { animation-duration: 3s } }
 .pagehead.solo .in { grid-template-columns: 1fr }
-.pagehead .art.mascot { max-width: 320px; height: auto; transform: rotate(-6deg); filter: drop-shadow(8px 10px 0 rgba(23, 15, 36, .28)) }
+.pagehead .art.mascot { max-width: 290px; height: auto; transform: rotate(-6deg); filter: drop-shadow(8px 10px 0 rgba(23, 15, 36, .28)) }
 .pagehead .art.mascot.flip { transform: scaleX(-1) rotate(-6deg) }
 @media (max-width: 760px) { .pagehead .art.mascot { max-width: 150px } }
