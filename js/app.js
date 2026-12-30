@@ -168,7 +168,7 @@
       <div><h4>Mellogrow</h4><ul><li><a data-partner="/" data-campaign="footer">Shop bij Mellogrow</a></li><li><a data-partner="@cart" data-campaign="footer">Winkelwagen Mellogrow</a></li><li><a data-partner="@page:kennisbank" data-campaign="footer">Kennisbank Mellogrow</a></li><li><a data-partner="@page:dosering" data-campaign="footer">Doseringscalculator</a></li><li><a href="mellogrow.html">Over onze partner</a></li><li><a data-partner="@contact" data-campaign="footer">Klantenservice bestellingen</a></li></ul></div>
       <div><h4>Info</h4><ul><li><a href="over.html">Over ons &amp; contact</a></li><li><a href="truffelgids.html#veilig">Veilig gebruik</a></li><li><a href="voorwaarden.html">Disclaimer &amp; privacy</a></li><li><a href="https://www.drugsinfo.nl" target="_blank" rel="noopener">Drugs Infolijn</a></li></ul></div>
     </div>
-    <div class="legal"><p>© ${new Date().getFullYear()} Truffelstunter.nl · Bestellingen worden verwerkt, betaald en verzonden door Mellogrow.</p><p>Bij nood: bel 112 · Vragen over drugs: Drugs Infolijn 0900-1995</p></div>
+    <div class="legal"><p>© ${new Date().getFullYear()} Truffelstunter.nl · Bestellingen worden verwerkt, betaald en verzonden door Mellogrow.</p><p>Bij nood: bel 112 · Vragen over drugs: Drugs Infolijn 085-074 7006</p></div>
     </footer>`;
 
   // vaste lade, dialogen en melding
